@@ -283,7 +283,6 @@ fun VideoPlayerHost(
         playerUiState = playerUiState,
         playerViewModel = playerViewModel,
         prefs = prefs,
-        isLandscape = isLandscape,
         isLargeWindow = isLargeWindow,
         windowShared = windowShared,
         fullscreenShown = fullscreenShown,
