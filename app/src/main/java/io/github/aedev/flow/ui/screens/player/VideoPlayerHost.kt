@@ -3,7 +3,6 @@ package io.github.aedev.flow.ui.screens.player
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
-import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -123,7 +122,7 @@ fun VideoPlayerHost(
     val isLargeWindow = windowLayoutMode != PlayerLayoutMode.COMPACT
     val isTwoPaneWindow = windowLayoutMode == PlayerLayoutMode.WIDE
     val windowShared = rememberIsInSplitOrFreeformWindow()
-    val paneScaffoldDirective = calculatePaneScaffoldDirective(flowWindowAdaptiveInfo())
+    val paneScaffoldDirective = playerPaneDirective(flowWindowAdaptiveInfo())
     val detailPaneWidth = if (isTwoPaneWindow) paneScaffoldDirective.supportingPaneReserve() else 0.dp
     val playerLayoutMode =
         playerLayoutModeFor(

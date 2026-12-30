@@ -22,6 +22,7 @@ import io.github.aedev.flow.data.local.PlayerRelatedCardStyle
 import io.github.aedev.flow.data.model.RelatedCollection
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.player.EnhancedPlayerState
+import io.github.aedev.flow.ui.components.shared.card.VideoCardDefaults
 import io.github.aedev.flow.ui.components.videoplayer.sheet.LiveChatPreview
 import io.github.aedev.flow.ui.screens.player.VideoPlayerViewModel
 import io.github.aedev.flow.ui.screens.player.dialogs.PlayerChaptersSheetHost
@@ -290,6 +291,13 @@ internal fun PlayerDetailSideColumn(
 
                             RestingPaneContent.RELATED -> {
                                 val relatedListState = rememberLazyListState()
+                                val compact = relatedCardStyle == PlayerRelatedCardStyle.COMPACT
+                                val topPadding =
+                                    when {
+                                        queueCard != null || uiState.isLiveChatAvailable -> 0.dp
+                                        compact -> VideoCardDefaults.Inset - VideoCardDefaults.RowVerticalPadding
+                                        else -> VideoCardDefaults.Inset
+                                    }
                                 BindRelatedFocus(
                                     focus = screenState.relatedFocus,
                                     listState = relatedListState,
@@ -299,7 +307,7 @@ internal fun PlayerDetailSideColumn(
                                 LazyColumn(
                                     modifier = paneModifier,
                                     state = relatedListState,
-                                    contentPadding = PaddingValues(bottom = 80.dp),
+                                    contentPadding = PaddingValues(top = topPadding, bottom = 80.dp),
                                 ) {
                                     if (uiState.isLiveChatAvailable) {
                                         item {
