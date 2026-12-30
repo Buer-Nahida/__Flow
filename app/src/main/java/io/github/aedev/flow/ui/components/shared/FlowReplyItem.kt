@@ -24,7 +24,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import io.github.aedev.flow.data.model.Comment
 import io.github.aedev.flow.ui.components.shared.savedcomments.CommentSaves
 
@@ -94,11 +93,7 @@ fun FlowReplyItem(
                 BasicText(
                     text = replyText.annotated,
                     inlineContent = replyText.inlineContent,
-                    style =
-                        MaterialTheme.typography.bodyMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
-                            lineHeight = 1.75.em,
-                        ),
+                    style = commentBodyStyle(),
                     onTextLayout = { replyTextLayoutResult = it },
                     modifier =
                         Modifier
