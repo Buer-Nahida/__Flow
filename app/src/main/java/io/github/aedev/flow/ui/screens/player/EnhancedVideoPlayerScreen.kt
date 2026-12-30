@@ -10,7 +10,6 @@ import androidx.compose.material3.*
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.layout.AnimatedPane
 import androidx.compose.material3.adaptive.layout.SupportingPaneScaffold
-import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
 import androidx.compose.material3.adaptive.navigation.rememberSupportingPaneScaffoldNavigator
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -54,6 +53,7 @@ import io.github.aedev.flow.ui.screens.player.state.hasVisibleQueue
 import io.github.aedev.flow.ui.screens.player.state.keyboardReturnToPlayer
 import io.github.aedev.flow.ui.screens.player.state.nextQueueVideo
 import io.github.aedev.flow.ui.screens.player.state.playerLayoutModeFor
+import io.github.aedev.flow.ui.screens.player.state.playerPaneDirective
 import io.github.aedev.flow.ui.screens.player.state.queueDockPlacement
 import io.github.aedev.flow.ui.screens.player.state.rememberPlayerCommentsUiState
 import io.github.aedev.flow.ui.utils.LocalWindowIsLandscape
@@ -151,7 +151,7 @@ internal fun EnhancedVideoPlayerScreen(
             // so the video row above the main pane and the scaffold's main pane keep one width.
             val navigator =
                 rememberSupportingPaneScaffoldNavigator(
-                    scaffoldDirective = calculatePaneScaffoldDirective(flowWindowAdaptiveInfo()),
+                    scaffoldDirective = playerPaneDirective(flowWindowAdaptiveInfo()),
                 )
             SupportingPaneScaffold(
                 directive = navigator.scaffoldDirective,
