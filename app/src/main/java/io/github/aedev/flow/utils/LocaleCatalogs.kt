@@ -89,6 +89,8 @@ object LanguageCatalog {
             "zu",
         )
 
+    val subtitleCodes = codes + listOf("zh-Hans", "zh-Hant")
+
     /** [code]'s name in [displayLocale], e.g. "Deutsch" → "German" for an English UI. */
     fun displayName(
         code: String,
@@ -96,14 +98,14 @@ object LanguageCatalog {
     ): String =
         Locale
             .forLanguageTag(code)
-            .getDisplayLanguage(displayLocale)
+            .getDisplayName(displayLocale)
             .capitalized(displayLocale)
             .ifBlank { code }
 
     /** [code]'s name in its own language, e.g. "Deutsch". */
     fun nativeName(code: String): String {
         val locale = Locale.forLanguageTag(code)
-        return locale.getDisplayLanguage(locale).capitalized(locale).ifBlank { code }
+        return locale.getDisplayName(locale).capitalized(locale).ifBlank { code }
     }
 }
 

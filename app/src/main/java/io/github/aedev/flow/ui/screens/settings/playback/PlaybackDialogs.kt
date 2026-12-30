@@ -238,7 +238,7 @@ internal fun PlaybackDialogs(
                             stringResource(R.string.player_settings_subtitle_language_none),
                             stringResource(R.string.player_settings_subtitle_language_none_desc),
                         ),
-                    ) + languageChoices(),
+                    ) + languageChoices(LanguageCatalog.subtitleCodes),
                 selected = code,
                 onSelect = viewModel::setSubtitleLanguage,
                 onDismiss = onDismiss,
@@ -366,9 +366,9 @@ private fun crossfadeCurveDetail(curve: CrossfadeCurve): String =
     )
 
 @Composable
-private fun languageChoices(): List<FlowChoice<String>> =
-    remember {
-        LanguageCatalog.codes
+private fun languageChoices(codes: List<String> = LanguageCatalog.codes): List<FlowChoice<String>> =
+    remember(codes) {
+        codes
             .map { code ->
                 val localized = LanguageCatalog.displayName(code)
                 val native = LanguageCatalog.nativeName(code)

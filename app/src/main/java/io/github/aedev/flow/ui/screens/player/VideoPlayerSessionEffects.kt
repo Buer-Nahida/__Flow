@@ -17,7 +17,6 @@ import io.github.aedev.flow.player.state.EnhancedPlayerState
 import io.github.aedev.flow.ui.components.shared.savedcomments.OpenOnSavedCommentsEffect
 import io.github.aedev.flow.ui.components.videoplayer.PlayerDraggableState
 import io.github.aedev.flow.ui.components.videoplayer.PlayerSheetValue
-import io.github.aedev.flow.ui.components.videoplayer.isImmersivePlayer
 import io.github.aedev.flow.ui.screens.player.effects.*
 import io.github.aedev.flow.ui.screens.player.stage.*
 import io.github.aedev.flow.ui.screens.player.state.*
@@ -35,7 +34,6 @@ internal fun VideoPlayerSessionEffects(
     playerUiState: VideoPlayerUiState,
     playerViewModel: VideoPlayerViewModel,
     prefs: VideoPlayerPreferencesState,
-    isLandscape: Boolean,
     isLargeWindow: Boolean,
     windowShared: Boolean,
     fullscreenShown: Boolean,
@@ -67,14 +65,7 @@ internal fun VideoPlayerSessionEffects(
         windowShared = windowShared,
         isSheetCollapsed = playerSheetState.currentValue == PlayerSheetValue.Collapsed,
         // The bars belong to the whole screen and every app on it, not to a shared window.
-        hideSystemBars =
-            !windowShared &&
-                isImmersivePlayer(
-                    isExpanded = playerSheetState.currentValue == PlayerSheetValue.Expanded,
-                    isFullscreen = fullscreenShown,
-                    isLandscape = isLandscape,
-                    isLargeWindow = isLargeWindow,
-                ),
+        hideSystemBars = !windowShared && playerSheetState.currentValue == PlayerSheetValue.Expanded,
     )
 
     OrientationResetEffect(activity)

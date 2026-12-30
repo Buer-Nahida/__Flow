@@ -197,7 +197,8 @@ object StreamProcessor {
         val languageLocale = Locale.forLanguageTag(languageTag.replace('_', '-'))
         val languageCode = languageLocale.language.takeIf { it.isNotBlank() } ?: return null
         val displayLocale = Locale.getDefault()
-        val displayName = languageLocale.getDisplayLanguage(displayLocale)
+        val displayName =
+            if (languageCode == "zh") languageLocale.getDisplayName(displayLocale) else languageLocale.getDisplayLanguage(displayLocale)
         if (displayName.isBlank() || displayName.equals(languageCode, ignoreCase = true)) return null
         return displayName.replaceFirstChar { character ->
             if (character.isLowerCase()) character.titlecase(displayLocale) else character.toString()
