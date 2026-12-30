@@ -12,7 +12,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import io.github.aedev.flow.data.model.Comment
 import io.github.aedev.flow.data.model.RichText
@@ -22,6 +24,14 @@ import io.github.aedev.flow.utils.RichTextLinkActions
 import io.github.aedev.flow.utils.toAnnotatedString
 
 private val EmojiSize = 1.2.em
+
+@Composable
+internal fun commentBodyStyle(): TextStyle =
+    MaterialTheme.typography.bodyMedium.copy(
+        color = MaterialTheme.colorScheme.onSurface,
+        fontSize = 15.sp,
+        lineHeight = 1.75.em,
+    )
 
 /** A comment's text and its inline emoji; its links carry their own tap actions. */
 @Immutable
